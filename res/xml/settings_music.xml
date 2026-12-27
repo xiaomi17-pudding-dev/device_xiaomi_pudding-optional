@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/music_settings_title">
+
+    <Preference
+        android:key="recognize_music"
+        android:title="@string/music_recognize_title"
+        android:summary="@string/music_recognize_summary" />
+
+    <Preference
+        android:key="now_playing_settings"
+        android:title="@string/music_now_playing_title"
+        android:summary="@string/music_now_playing_disabled_summary" />
+
+    <Preference
+        android:key="now_playing_history"
+        android:title="@string/music_now_playing_history_title"
+        android:summary="@string/music_now_playing_history_summary" />
+
+</PreferenceScreen>

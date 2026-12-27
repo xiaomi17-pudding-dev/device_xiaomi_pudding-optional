@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/charging_settings_title">
+
+    <SwitchPreferenceCompat
+        android:key="charging_night_enabled"
+        android:title="@string/charging_night_title"
+        android:summary="@string/charging_night_summary" />
+
+    <Preference
+        android:key="charging_system_control"
+        android:title="@string/charging_system_control_title"
+        android:summary="@string/charging_system_control_summary" />
+
+    <Preference
+        android:key="charging_note"
+        android:title="@string/charging_note"
+        android:selectable="false" />
+
+</PreferenceScreen>

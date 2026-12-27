@@ -1,0 +1,17 @@
+# Optional XiaomiParts and charging control access to the Xiaomi power sysfs.
+
+# Lineage Health (charge limit) and Lineage PowerShare (reverse wireless charging)
+allow hal_lineage_health_default vendor_sysfs_xm_power:dir { search };
+allow hal_lineage_health_default vendor_sysfs_xm_power:file { getattr open read write };
+allow hal_lineage_powershare_default vendor_sysfs_xm_power:dir { search };
+allow hal_lineage_powershare_default vendor_sysfs_xm_power:file { getattr open read write };
+
+# XiaomiParts reads the fuel-gauge battery health nodes
+allow platform_app vendor_sysfs_xm_power:dir { search };
+allow platform_app vendor_sysfs_xm_power:file { getattr open read };
+allow platform_app_36 vendor_sysfs_xm_power:dir { search };
+allow platform_app_36 vendor_sysfs_xm_power:file { getattr open read };
+
+# init applies the node ownership and permissions for the optional features
+allow init vendor_sysfs_xm_power:file { setattr };
+allow vendor_init vendor_sysfs_xm_power:file { setattr };

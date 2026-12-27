@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/battery_health_settings_title">
+
+    <Preference
+        android:key="battery_health_soh"
+        android:title="@string/battery_health_soh_title"
+        android:selectable="false" />
+
+    <Preference
+        android:key="battery_health_cycle_count"
+        android:title="@string/battery_health_cycle_count_title"
+        android:selectable="false" />
+
+    <Preference
+        android:key="battery_health_design_capacity"
+        android:title="@string/battery_health_design_capacity_title"
+        android:selectable="false" />
+
+    <Preference
+        android:key="battery_health_manufacturing_date"
+        android:title="@string/battery_health_manufacturing_date_title"
+        android:selectable="false" />
+
+    <Preference
+        android:key="battery_health_first_use_date"
+        android:title="@string/battery_health_first_use_date_title"
+        android:selectable="false" />
+
+    <Preference
+        android:key="battery_health_note"
+        android:title="@string/battery_health_note"
+        android:selectable="false" />
+
+</PreferenceScreen>
