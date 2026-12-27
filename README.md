@@ -23,6 +23,10 @@ without the pack.
 - **Charging page**: Night charging through the vendor MiCharge service and a shortcut to the
   system Battery page for the lineage health charge limit.
 - **Music recognition Quick Settings tile** for on-demand song recognition.
+- **Now Playing (ambient music recognition)**: pre-grants Android System Intelligence the
+  microphone and notification permissions, fetches the Pixel music-detector model into the
+  product partition, and works with the sound-trigger music shim in `device_xiaomi_sm8850-common`
+  (`patches/frameworks/base/0001-soundtrigger-Add-music-trigger-shim-for-Now-Playing.patch`).
 - **Edge rejection** levels (default, strong, wake) using the stock touch feature mode 15.
 - **Display extras**: Reading mode with intensity and True Tone through the vendor
   `IDisplayFeature` service.
@@ -32,6 +36,23 @@ Unsupported/unsafe options are intentionally omitted: the stock `smart_chg` prot
 (dependent on the missing PowerCenter provider and cloud policy), sunlight mode, and
 water-camera touch mode. Night charging and the manual charge limit cover the safe charging
 controls.
+
+## Now Playing model
+
+Android System Intelligence (`com.google.android.as`) greys out the Now Playing switch unless
+the Pixel music-detector files are present in `/product/etc/firmware`. They are Google
+proprietary firmware and are not stored in this repository. During product configuration
+`tools/fetch-nowplaying-model.sh` downloads the two files from TheMuppets
+`proprietary_vendor_google_barbet` at pinned commit `c17e31ec9950bfd3c54690047be31b03b45495cf`,
+checks their SHA-256 sums and keeps them in the build-local, untracked
+`vendor/xiaomi/pudding-nowplaying/` bundle. Run the script manually if the build host has no
+network access, or copy the two verified files there yourself.
+
+The Qualcomm sound-trigger HAL on this platform cannot execute Google's model, so the device
+trees carry a middleware shim in `frameworks/base` that intercepts the Google music UUIDs and
+generates the trigger ASI expects (`periodic` mode by default, with `acd` and `off` selectable
+through `persist.sys.pudding.nowplaying.mode`). Other sound models, including the assistant
+hotword, are passed through unchanged.
 
 ## Using it with a ROM tree
 
