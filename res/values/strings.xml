@@ -48,14 +48,11 @@
 
     <!-- Charging -->
     <string name="charging_settings_title">Charging</string>
-    <string name="charging_settings_summary">Night charging and system charge limit</string>
+    <string name="charging_settings_summary">Night charging</string>
     <string name="charging_night_title">Night charging</string>
     <string name="charging_night_summary">Slow the final part of overnight charging to reduce battery stress</string>
     <string name="charging_night_unavailable">Night charging is not available on this device</string>
-    <string name="charging_system_control_title">Charging control</string>
-    <string name="charging_system_control_summary">Open Battery settings to set a charge limit</string>
-    <string name="charging_system_control_unavailable">System charging control is unavailable</string>
-    <string name="charging_note">Night charging uses the Xiaomi charger firmware. Charge limits are managed by the system Charging control page.</string>
+    <string name="charging_note">Night charging uses the Xiaomi charger firmware. The charge limit is managed by the system Battery settings.</string>
 
     <!-- Display extras -->
     <string name="display_extras_title">Display extras</string>

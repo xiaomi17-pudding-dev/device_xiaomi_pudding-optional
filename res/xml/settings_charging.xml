@@ -13,11 +13,6 @@
         android:summary="@string/charging_night_summary" />
 
     <Preference
-        android:key="charging_system_control"
-        android:title="@string/charging_system_control_title"
-        android:summary="@string/charging_system_control_summary" />
-
-    <Preference
         android:key="charging_note"
         android:title="@string/charging_note"
         android:selectable="false" />

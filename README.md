@@ -20,8 +20,8 @@ without the pack.
   `reverse_chg_mode`, with the device overlays and sysfs ownership/permissions.
 - **Battery health page**: read-only state of health, cycle count, design capacity,
   manufacturing date and first-use date from `/sys/class/xm_power/fg_master/*`.
-- **Charging page**: Night charging through the vendor MiCharge service and a shortcut to the
-  system Battery page for the lineage health charge limit.
+- **Charging page**: Night charging through the vendor MiCharge service. The Lineage Health
+  charge limit stays in the system Battery settings instead of duplicating that shortcut here.
 - **Music recognition Quick Settings tile** for on-demand song recognition.
 - **Now Playing (ambient music recognition)**: pre-grants Android System Intelligence the
   microphone and notification permissions, fetches the Pixel music-detector model into the
