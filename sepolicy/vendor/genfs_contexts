@@ -1,4 +1,8 @@
-# Label the optional Xiaomi power sysfs nodes; stock only labels the parent directories.
+# Label the optional Xiaomi power sysfs nodes. The class paths are symlinks into the
+# platform devices; SELinux resolves the symlink target, so label those too.
+genfscon sysfs /devices/platform/soc/soc:smart_charge u:object_r:vendor_sysfs_xm_power:s0
+genfscon sysfs /devices/platform/soc/soc:smart_charge/soc_limit u:object_r:vendor_sysfs_xm_power:s0
+genfscon sysfs /devices/platform/soc/soc:mca_strategy_wireless_revchg_class/reverse_chg_mode u:object_r:vendor_sysfs_xm_power:s0
 genfscon sysfs /devices/virtual/xm_power/charger/smart_charge u:object_r:vendor_sysfs_xm_power:s0
 genfscon sysfs /devices/virtual/xm_power/charger/smart_charge/soc_limit u:object_r:vendor_sysfs_xm_power:s0
 genfscon sysfs /devices/virtual/xm_power/charger/wls_rev_charge u:object_r:vendor_sysfs_xm_power:s0
