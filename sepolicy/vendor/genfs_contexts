@@ -1,0 +1,11 @@
+# Label the optional Xiaomi power sysfs nodes; stock only labels the parent directories.
+genfscon sysfs /devices/virtual/xm_power/charger/smart_charge u:object_r:vendor_sysfs_xm_power:s0
+genfscon sysfs /devices/virtual/xm_power/charger/smart_charge/soc_limit u:object_r:vendor_sysfs_xm_power:s0
+genfscon sysfs /devices/virtual/xm_power/charger/wls_rev_charge u:object_r:vendor_sysfs_xm_power:s0
+genfscon sysfs /devices/virtual/xm_power/charger/wls_rev_charge/reverse_chg_mode u:object_r:vendor_sysfs_xm_power:s0
+genfscon sysfs /devices/virtual/xm_power/fg_master u:object_r:vendor_sysfs_xm_power:s0
+genfscon sysfs /devices/virtual/xm_power/fg_master/soh u:object_r:vendor_sysfs_xm_power:s0
+genfscon sysfs /devices/virtual/xm_power/fg_master/cyclecount u:object_r:vendor_sysfs_xm_power:s0
+genfscon sysfs /devices/virtual/xm_power/fg_master/design_capacity u:object_r:vendor_sysfs_xm_power:s0
+genfscon sysfs /devices/virtual/xm_power/fg_master/manufacturing_date u:object_r:vendor_sysfs_xm_power:s0
+genfscon sysfs /devices/virtual/xm_power/fg_master/first_usage_date u:object_r:vendor_sysfs_xm_power:s0

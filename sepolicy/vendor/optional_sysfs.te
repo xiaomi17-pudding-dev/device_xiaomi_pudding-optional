@@ -13,5 +13,7 @@ allow platform_app_36 vendor_sysfs_xm_power:dir { search };
 allow platform_app_36 vendor_sysfs_xm_power:file { getattr open read };
 
 # init applies the node ownership and permissions for the optional features
+allow init vendor_sysfs_xm_power:dir { search };
 allow init vendor_sysfs_xm_power:file { setattr };
+allow vendor_init vendor_sysfs_xm_power:dir { search };
 allow vendor_init vendor_sysfs_xm_power:file { setattr };
