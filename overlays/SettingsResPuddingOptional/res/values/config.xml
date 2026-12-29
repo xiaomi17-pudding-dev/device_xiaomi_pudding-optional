@@ -8,4 +8,22 @@
          the mode list so the generic provider never receives an unsupported mode. -->
     <string-array name="charging_control_mode_entries" translatable="false" />
     <string-array name="charging_control_mode_values" translatable="false" />
+
+    <!-- Names of the Xiaomi colour modes of config_availableColorModes -->
+    <string-array name="config_color_mode_options_strings" translatable="false">
+        <item>Vivid</item>
+        <item>Saturated</item>
+        <item>Standard</item>
+        <item>Original</item>
+        <item>P3</item>
+        <item>sRGB</item>
+    </string-array>
+    <integer-array name="config_color_mode_options_values" translatable="false">
+        <item>258</item>
+        <item>256</item>
+        <item>257</item>
+        <item>269</item>
+        <item>268</item>
+        <item>267</item>
+    </integer-array>
 </resources>
