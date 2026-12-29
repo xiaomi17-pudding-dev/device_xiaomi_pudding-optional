@@ -62,6 +62,35 @@ A patch project directory may contain a `.optional` marker; the patch is then sk
 that project is absent (used by ROM-specific patches such as the PixelOS `vendor/custom`
 overlay on the `seventeen` branch).
 
+## PixelOS additions (`seventeen`)
+
+- **Music recognition Quick Settings tile** for on-demand song recognition through
+  `MusicRecognitionManager`/SoundSearch.
+- **Now Playing (ambient music recognition)**: pre-grants Android System Intelligence the
+  microphone and notification permissions, fetches the Pixel music-detector model into the
+  product partition, and carries the sound-trigger music shim and the `vendor/custom` index
+  manifest overlay patch in this repository's `patches/` (applied by `vendorsetup.sh`).
+- **Now Playing model**: Android System Intelligence (`com.google.android.as`) greys out the
+  Now Playing switch unless the Pixel music-detector files are present in
+  `/product/etc/firmware`. They are Google proprietary firmware and are not stored in this
+  repository. During product configuration `tools/fetch-nowplaying-model.sh` downloads the
+  two files from TheMuppets `proprietary_vendor_google_barbet` at pinned commit
+  `c17e31ec9950bfd3c54690047be31b03b45495cf`, checks their SHA-256 sums and keeps them in the
+  build-local, untracked `vendor/xiaomi/pudding-nowplaying/` bundle.
+- **Sound-trigger shim**: the Qualcomm sound-trigger HAL on this platform cannot execute
+  Google's model, so `patches/frameworks/base/0001-soundtrigger-Add-music-trigger-shim-for-Now-Playing.patch`
+  adds a middleware wrapper that intercepts the Google music UUIDs and generates the trigger
+  ASI expects (`periodic` mode by default, with `acd` and `off` selectable through
+  `persist.sys.pudding.nowplaying.mode`). Other sound models, including the assistant
+  hotword, are passed through unchanged.
+- **Song index manifest**: ASI needs `NowPlaying__ambient_music_index_manifest_17_09_02`
+  (without it the settings page stays on "Downloading song database").
+  `patches/vendor/custom/0001-overlay-Set-the-Now-Playing-song-index-manifest.patch` sets it
+  to the same Pixel v3 index manifest URL used by stock Pixel overlays. The first enable
+  downloads the index shards for the device country (about 220 MB for `de`) in the
+  background. The flag points at a fixed dated manifest; update the patch when tracking a
+  newer stock Pixel/LineageOS overlay value.
+
 ## Using it with a ROM tree
 
 Add the project to the local manifest next to the device trees, using the branch for the ROM:

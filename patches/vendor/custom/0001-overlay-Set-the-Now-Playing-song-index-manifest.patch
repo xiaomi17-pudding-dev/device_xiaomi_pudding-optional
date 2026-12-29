@@ -1,0 +1,36 @@
+From 76fe26ea4bb6566d1c58c646a4f1b517ccd8e717 Mon Sep 17 00:00:00 2001
+From: xorbidden <346448893+xorbidden@users.noreply.github.com>
+Date: Tue, 29 Dec 2026 09:41:42 +0100
+Subject: [PATCH] overlay: Set the Now Playing song index manifest
+
+Android System Intelligence reads the Now Playing song index URL from
+NowPlaying__ambient_music_index_manifest_17_09_02. The common PixelOS
+overlay does not set it, so it stays empty and ASI's IndexUpdater never
+downloads the song database; the Now Playing settings page stays on the
+"Downloading song database" warning after enabling the switch.
+
+Set it to the current Pixel v3 index manifest (version 3195), matching
+LineageOS android_device_google_gs201 lineage-24.0 3cca39c366
+(2026-12-27) from the stock Pixel overlay.
+
+Change-Id: I33685ced21e232068abb78c9caaaa8f0f6580373
+Signed-off-by: xorbidden <346448893+xorbidden@users.noreply.github.com>
+---
+ overlay/common/frameworks/base/core/res/res/values/config.xml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/overlay/common/frameworks/base/core/res/res/values/config.xml b/overlay/common/frameworks/base/core/res/res/values/config.xml
+index 503026a..893ea69 100644
+--- a/overlay/common/frameworks/base/core/res/res/values/config.xml
++++ b/overlay/common/frameworks/base/core/res/res/values/config.xml
+@@ -201,6 +201,7 @@
+         <item>device_personalization_services/NowPlaying__ambient_music_enable_resource_download_logging=false</item>
+         <item>device_personalization_services/NowPlaying__ambient_music_get_model_state_cooldown_seconds_cloud_search=9</item>
+         <item>device_personalization_services/NowPlaying__ambient_music_handle_results_with_search=true</item>
++        <item>device_personalization_services/NowPlaying__ambient_music_index_manifest_17_09_02=3195:https://storage.googleapis.com/music-iq-db/updatable_db_v3/20261220-030055/manifest.json</item>
+         <item>device_personalization_services/NowPlaying__ambient_music_matcher_match_threshold_17_09_02=1.0E-6</item>
+         <item>device_personalization_services/NowPlaying__ambient_music_notification_show_assistant_text=true</item>
+         <item>device_personalization_services/NowPlaying__ambient_music_on_demand_enabled=true</item>
+-- 
+2.53.0
+

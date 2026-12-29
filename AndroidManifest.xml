@@ -12,6 +12,7 @@
     <uses-permission android:name="android.permission.CONTROL_DISPLAY_BRIGHTNESS" />
     <uses-permission android:name="android.permission.DEVICE_POWER" />
     <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL" />
+    <uses-permission android:name="android.permission.MANAGE_MUSIC_RECOGNITION" />
     <uses-permission android:name="android.permission.MODIFY_PHONE_STATE" />
     <uses-permission android:name="android.permission.MONITOR_INPUT" />
     <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
@@ -20,6 +21,11 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+
+    <queries>
+        <package android:name="com.google.android.as" />
+        <package android:name="com.google.android.googlequicksearchbox" />
+    </queries>
 
     <application
         android:label="@string/device_settings_app_name"
@@ -103,6 +109,30 @@
             <meta-data
                 android:name="com.android.settings.summary"
                 android:value="@string/display_extras_summary" />
+        </activity>
+
+        <activity
+            android:name=".music.MusicSettingsActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="true"
+            android:icon="@drawable/ic_music_recognition"
+            android:label="@string/music_settings_title"
+            android:theme="@style/Theme.SubSettingsBase">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.sound" />
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_music_recognition" />
+            <meta-data
+                android:name="com.android.settings.icon_tintable"
+                android:value="true" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:value="@string/music_settings_summary" />
         </activity>
 
         <activity
@@ -220,6 +250,17 @@
         <service
             android:name=".touch.GloveModeService"
             android:exported="false" />
+
+        <service
+            android:name=".music.MusicRecognitionTileService"
+            android:icon="@drawable/ic_music_recognition"
+            android:label="@string/music_tile_label"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
 
         <service
             android:name=".doze.PickupService"
