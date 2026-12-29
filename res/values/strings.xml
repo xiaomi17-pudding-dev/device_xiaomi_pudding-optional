@@ -7,31 +7,6 @@
 <resources>
     <string name="device_settings_app_name">Xiaomi Parts</string>
 
-    <!-- Music recognition -->
-    <string name="music_settings_title">Music recognition</string>
-    <string name="music_settings_summary">Now Playing and identifying music around you</string>
-    <string name="music_now_playing_title">Now Playing</string>
-    <string name="music_now_playing_enabled_summary">On — configure Ambient Music and its notifications</string>
-    <string name="music_now_playing_disabled_summary">Off — set up Ambient Music to recognize songs automatically</string>
-    <string name="music_recognize_title">Recognize music now</string>
-    <string name="music_recognize_summary">Listen for a few seconds and identify the song</string>
-    <string name="music_now_playing_history_title">Recognition history</string>
-    <string name="music_now_playing_history_summary">Show songs recognized by Now Playing</string>
-    <string name="music_recognition_listening_title">Listening…</string>
-    <string name="music_recognition_listening_summary">Play the music near the phone for a few seconds.</string>
-    <string name="music_recognition_result_title">Song identified</string>
-    <string name="music_recognition_no_details">Recognized a song, but the service returned no details.</string>
-    <string name="music_recognition_unavailable">Music recognition is unavailable on this device.</string>
-    <string name="music_recognition_failed_not_found">No matching song found.</string>
-    <string name="music_recognition_failed_no_connectivity">No internet connection. Recognition needs a network connection.</string>
-    <string name="music_recognition_failed_service_unavailable">The music recognition service is unavailable. Make sure the Google app is installed and enabled.</string>
-    <string name="music_recognition_failed_service_killed">The music recognition service stopped unexpectedly.</string>
-    <string name="music_recognition_failed_timeout">Recognition timed out. Try again closer to the music.</string>
-    <string name="music_recognition_failed_audio_unavailable">Could not access the microphone. Another app may be recording audio.</string>
-    <string name="music_recognition_failed_permission">Xiaomi Parts is missing the music recognition permission.</string>
-    <string name="music_recognition_failed_unknown">Could not recognize the music. Try again.</string>
-    <string name="music_tile_label">Music recognition</string>
-
     <!-- Battery health -->
     <string name="battery_health_settings_title">Battery health</string>
     <string name="battery_health_settings_summary">Battery state of health, capacity, and cycle count</string>
