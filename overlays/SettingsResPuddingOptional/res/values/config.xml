@@ -4,11 +4,6 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- Charging control only implements the LIMIT mode; keep the schedule modes out of
-         the mode list so the generic provider never receives an unsupported mode. -->
-    <string-array name="charging_control_mode_entries" translatable="false" />
-    <string-array name="charging_control_mode_values" translatable="false" />
-
     <!-- Names of the Xiaomi colour modes of config_availableColorModes -->
     <string-array name="config_color_mode_options_strings" translatable="false">
         <item>Vivid</item>

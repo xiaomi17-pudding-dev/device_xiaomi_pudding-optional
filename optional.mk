@@ -19,23 +19,10 @@ PRODUCT_PACKAGES += \
     XiaomiPartsResPudding \
     init.pudding.optional.rc
 
-# Lineage Health: charge limit through the Xiaomi smart-charge node
-$(call soong_config_set_bool,lineage_health,charging_control_supports_limit,true)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,false)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_deadline,false)
-$(call soong_config_set,lineage_health,charging_control_limit_start_path,/sys/class/xm_power/charger/smart_charge/soc_limit)
-$(call soong_config_set,lineage_health,charging_control_limit_stop_path,/sys/class/xm_power/charger/smart_charge/soc_limit)
+# Neoteric-OS does not ship the Lineage Health/PowerShare provider sources;
+# their optional charging limit and reverse wireless charging are omitted on
+# this branch. Night charging and battery health stay available in XiaomiParts.
 
-# Lineage PowerShare: reverse wireless charging
-$(call soong_config_set,lineage_powershare,powershare_path,/sys/class/xm_power/charger/wls_rev_charge/reverse_chg_mode)
-$(call soong_config_set,lineage_powershare,powershare_enabled,1)
-$(call soong_config_set,lineage_powershare,powershare_disabled,0)
-
-PRODUCT_PACKAGES += \
-    vendor.lineage.health-service.default \
-    vendor.lineage.powershare-service.default
-
-# SELinux policy for the optional sysfs nodes and Lineage Health/PowerShare HALs
+# SELinux policy for the optional Xiaomi sysfs nodes
 BOARD_VENDOR_SEPOLICY_DIRS += \
     $(PUDDING_OPTIONAL_PATH)/sepolicy/vendor

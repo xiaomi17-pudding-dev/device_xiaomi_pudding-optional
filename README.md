@@ -29,9 +29,6 @@ matching optional branch for each ROM (`lineage-24.0`, `seventeen` or `cnb`).
 - **XiaomiParts** (`com.xiaomi.settings`): colour modes, adaptive refresh rate, touch settings,
   haptics calibration, eSIM, battery health, charging controls, display extras, thermal
   profile tile and pickup-to-wake.
-- **Charging control and PowerShare**: Lineage Health LIMIT on
-  `/sys/class/xm_power/charger/smart_charge/soc_limit` and Lineage PowerShare on
-  `reverse_chg_mode`, with the device overlays and sysfs ownership/permissions.
 - **Battery health page**: read-only state of health, cycle count, design capacity,
   manufacturing date and first-use date from `/sys/class/xm_power/fg_master/*`.
 - **Charging page**: Night charging through the vendor MiCharge service. The Lineage Health
@@ -61,6 +58,13 @@ present. The clean device trees therefore carry no optional feature patches them
 A patch project directory may contain a `.optional` marker; the patch is then skipped when
 that project is absent (used by ROM-specific patches such as the PixelOS `vendor/custom`
 overlay on the `seventeen` branch).
+
+## Neoteric-OS adjustments (`cnb`)
+
+Neoteric-OS does not ship the Lineage Health and Lineage PowerShare provider sources. This
+branch omits the optional charge limit and reverse wireless charging configuration, their
+SELinux rules and overlay resources. The XiaomiParts Night charging switch and battery health
+page remain available.
 
 ## Using it with a ROM tree
 

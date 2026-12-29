@@ -1,9 +1,7 @@
-# Optional features for the Xiaomi 17 (pudding): Charging control and battery health.
+# Optional features for the Xiaomi 17 (pudding): battery health nodes.
 # Only installed when device/xiaomi/pudding-optional is present in the source tree.
 
 on property:sys.boot_completed=1
-    chown system system /sys/class/xm_power/charger/smart_charge/soc_limit
-    chmod 0660 /sys/class/xm_power/charger/smart_charge/soc_limit
     chmod 0644 /sys/class/xm_power/fg_master/soh
     chmod 0644 /sys/class/xm_power/fg_master/cyclecount
     chmod 0644 /sys/class/xm_power/fg_master/design_capacity

@@ -4,11 +4,6 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- Charging control: the Xiaomi smart-charge node has its own hysteresis and only
-         supports limit mode. -->
-    <integer name="config_defaultChargingControlMode">3</integer>
-    <integer name="config_chargingControlBatteryRechargeMargin">0</integer>
-
     <!-- Lift to wake: XiaomiParts wakes the device from the Xiaomi pickup sensor,
          which SystemUI's doze triggers cannot use -->
     <bool name="config_dozePulsePickup">true</bool>
